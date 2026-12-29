@@ -4,9 +4,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const metadata: Metadata = {
-  title: "Image Studio — One image. Every possibility.",
+  title: "Image Studio | Resize and convert images",
   description:
-    "A private image workspace. Resize, convert, and export multiple image variants, with reusable presets. Everything happens on your device.",
+    "Resize, convert, and export images in your browser. Save output settings as presets.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -15,8 +15,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           storageKey="image-studio.theme"
           disableTransitionOnChange
         >

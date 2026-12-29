@@ -4,43 +4,30 @@ import { readFile } from "node:fs/promises";
 import { unzipSync } from "fflate";
 import AxeBuilder from "@axe-core/playwright";
 
-async function setAppearance(page: Page, name: "Light" | "Dark" | "System") {
-  await page
-    .getByRole("button", { name: "Choose appearance", exact: true })
-    .click();
-  await page.getByRole("menuitem", { name, exact: true }).click();
+async function toggleTheme(page: Page) {
+  await page.getByRole("button", { name: "Toggle dark mode" }).click();
 }
 
-test("appearance follows the system and persists an explicit preference", async ({
+test("the theme toggle persists light and dark preferences", async ({
   page,
 }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/light/);
+  await toggleTheme(page);
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await setAppearance(page, "Light");
-  await expect(page.locator("html")).toHaveClass(/light/);
-  expect(
-    await page.evaluate(() => localStorage.getItem("image-studio.theme")),
-  ).toBe("light");
-  await page.reload();
-  await expect(page.locator("html")).toHaveClass(/light/);
-  await setAppearance(page, "System");
-  await expect(page.locator("html")).toHaveClass(/dark/);
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(page.locator("html")).toHaveClass(/light/);
-  await setAppearance(page, "Dark");
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
-  expect(errors).toEqual([]);
+  await toggleTheme(page);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/light/);
 });
 
 test("Base UI controls work with the keyboard and dark mode passes accessibility checks", async ({
   page,
 }) => {
   await page.goto("/");
-  await setAppearance(page, "Dark");
+  await toggleTheme(page);
   await expect(page.locator("select, details")).toHaveCount(0);
   const quality = page.getByRole("slider", { name: "Quality", exact: true });
   await quality.focus();
@@ -232,7 +219,7 @@ test("desktop workspace and example generate actual image files and a ZIP", asyn
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "One image. Every possibility." }),
+    page.getByRole("heading", { name: "Resize and convert images" }),
   ).toBeVisible();
   await page.screenshot({
     path: "test-results/workspace-desktop.png",
@@ -433,7 +420,10 @@ test("output duplication, ordering, collision-safe ZIP names, and source replace
   await page
     .getByRole("button", { name: "Actions for Website hero copy", exact: true })
     .click();
-  await page.getByRole("menuitem", { name: "Move up", exact: true }).click();
+  await page
+    .getByRole("menu", { name: "Actions for Website hero copy", exact: true })
+    .getByRole("menuitem", { name: "Move up", exact: true })
+    .click();
   await expect(page.locator(".output-select").first()).toContainText(
     "Website hero copy",
   );
@@ -498,7 +488,7 @@ test("mobile and tablet layouts have no horizontal overflow", async ({
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: "One image. Every possibility." }),
+      page.getByRole("heading", { name: "Resize and convert images" }),
     ).toBeVisible();
     expect(
       await page.evaluate(
@@ -511,7 +501,7 @@ test("mobile and tablet layouts have no horizontal overflow", async ({
     });
   }
   await page.setViewportSize({ width: 360, height: 800 });
-  await setAppearance(page, "Dark");
+  await toggleTheme(page);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,

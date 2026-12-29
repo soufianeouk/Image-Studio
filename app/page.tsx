@@ -14,7 +14,6 @@ import {
   ArrowRight,
   ArrowUp,
   Check,
-  CheckCheck,
   ChevronDown,
   ChevronRight,
   Copy,
@@ -25,7 +24,6 @@ import {
   HelpCircle,
   ImagePlus,
   Layers,
-  Leaf,
   Link2,
   LoaderCircle,
   LockKeyhole,
@@ -38,7 +36,6 @@ import {
   ScanLine,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Trash2,
   Unlink2,
   Upload,
@@ -57,7 +54,6 @@ import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Alert } from "@/components/ui/alert";
 import {
   Collapsible,
@@ -194,25 +190,35 @@ function Landscape() {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="28" y="22" width="264" height="176" rx="10" fill="#eef0e6" />
-      <circle cx="225" cy="73" r="24" fill="#d2dbba" />
+      <rect
+        x="28"
+        y="22"
+        width="264"
+        height="176"
+        rx="10"
+        fill="var(--muted)"
+      />
+      <circle cx="225" cy="73" r="24" fill="var(--gold)" />
       <path
         d="M28 161 109 73 193 169 238 119 292 174v14a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z"
-        fill="#becbb1"
+        fill="var(--border)"
       />
-      <path d="m28 178 93-53 86 73H38a10 10 0 0 1-10-10z" fill="#92aa8a" />
+      <path
+        d="m28 178 93-53 86 73H38a10 10 0 0 1-10-10z"
+        fill="var(--primary)"
+      />
       <rect
         x="17"
         y="11"
         width="286"
         height="198"
         rx="17"
-        stroke="#d5dbca"
+        stroke="var(--border)"
         strokeDasharray="5 5"
       />
       <path
         d="M152 11h16M152 209h16M17 102v16M303 102v16"
-        stroke="#8a9e79"
+        stroke="var(--muted-foreground)"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -301,7 +307,7 @@ function SourcePanel() {
                 )}
               </span>
               <strong>
-                {s.loading ? "Opening your image…" : "Start with an image"}
+                {s.loading ? "Opening your image…" : "Select an image"}
               </strong>
               <span>
                 Drop it here, or <b>browse files</b>
@@ -334,19 +340,6 @@ function SourcePanel() {
         </div>
       </Card>
       <PresetSidebar />
-      <div className="little-tip">
-        <span className="tip-icon">
-          <Sparkles size={16} />
-        </span>
-        <div>
-          <strong>One setup. Endless possibilities.</strong>
-          <p>
-            Save your outputs as a preset.
-            <br />
-            Drop in a new image. Do it all again.
-          </p>
-        </div>
-      </div>
     </section>
   );
 }
@@ -416,7 +409,6 @@ function PresetSidebar() {
           </Button>
         ))}
       </div>
-      <div className="preset-hint">A starting point. Make it your own.</div>
       <Dialog
         open={!!pending}
         onOpenChange={(open) => {
@@ -484,7 +476,7 @@ function PresetManager({
         open={open}
         onOpenChange={onOpenChange}
         title="Your preset library"
-        description="Reusable workflows, saved in this browser. Export a copy to take them with you."
+        description="Presets are saved in this browser. Export a preset to use it on another device."
         wide
       >
         <div className="manager-toolbar">
@@ -529,8 +521,8 @@ function PresetManager({
         {!s.presets.length && (
           <Card className="manager-empty">
             <FolderOpen size={36} strokeWidth={1} />
-            <h3>A home for your workflows</h3>
-            <p>Use “Save preset” to keep your current outputs here.</p>
+            <h3>No saved presets</h3>
+            <p>Use “Save preset” to save the current output settings.</p>
           </Card>
         )}
         <div className="managed-presets">
@@ -953,7 +945,7 @@ function OutputCard({ output: o, index }: { output: Output; index: number }) {
                     }
                     onValueChange={(value) =>
                       update({
-                        backgroundColor: value === "custom" ? "#dbe4cf" : value,
+                        backgroundColor: value === "custom" ? "#f0ded4" : value,
                       })
                     }
                     items={[
@@ -975,7 +967,7 @@ function OutputCard({ output: o, index }: { output: Output; index: number }) {
                     Custom color
                     <Input
                       type="text"
-                      placeholder="#dbe4cf"
+                      placeholder="#f0ded4"
                       aria-label="Custom color"
                       maxLength={7}
                       spellCheck={false}
@@ -1042,7 +1034,7 @@ function OutputCard({ output: o, index }: { output: Output; index: number }) {
             <p className="inline-error">
               Check the name, filename, dimensions, and background color.
               Dimensions must be whole numbers from 1 to 16,384. Custom colors
-              use six hex digits, such as #dbe4cf.
+              use six hex digits, such as #f0ded4.
             </p>
           )}
           {r?.status === "failed" && <p className="inline-error">{r.error}</p>}
@@ -1112,7 +1104,7 @@ function OutputsPanel() {
       {!s.outputs.length && (
         <Card className="no-outputs">
           <Layers size={30} strokeWidth={1} />
-          <h3>Your next output starts here</h3>
+          <h3>No outputs</h3>
           <p>Add an output or choose a preset.</p>
         </Card>
       )}
@@ -1140,15 +1132,10 @@ function OutputsPanel() {
             disabled={!s.source || !enabled}
             onClick={() => void s.generate()}
           >
-            <Sparkles size={15} />
             Generate all
             <ArrowRight size={14} />
           </ActionButton>
         )}
-      </div>
-      <div className="outputs-footnote">
-        <CheckCheck size={13} />
-        Each output has its own settings. Make it exactly what you need.
       </div>
     </section>
   );
@@ -1199,15 +1186,11 @@ function PreviewPanel() {
       ) : (
         <div className="preview-placeholder">
           <Landscape />
-          <strong>
-            {s.source
-              ? "Let’s see what you can make"
-              : "A little preview of what’s next"}
-          </strong>
+          <strong>No preview</strong>
           <p>
             {s.source
-              ? "Generate this output to see your image here."
-              : "Add an image to bring your outputs to life."}
+              ? "Generate this output to preview it."
+              : "Select an image to begin."}
           </p>
           {s.source && o && (
             <Button
@@ -1325,7 +1308,7 @@ function PreviewPanel() {
             <div>
               <span>Compared to original</span>
               <strong
-                className={delta !== null && delta < 0 ? "text-green" : ""}
+                className={delta !== null && delta < 0 ? "text-primary" : ""}
               >
                 {delta === null
                   ? "—"
@@ -1347,32 +1330,20 @@ function PreviewPanel() {
             {current ? (
               <>
                 <span className="mini-dot" />
-                Looking good. Your output is ready.
+                Ready to download.
               </>
             ) : r?.status === "failed" ? (
               "Generation failed. Adjust settings and retry."
             ) : r?.status === "cancelled" ? (
-              "Cancelled. Generate again when you’re ready."
+              "Generation cancelled."
             ) : r?.blob ? (
-              "Settings changed. Generate a fresh preview."
+              "Settings changed. Generate again to update the preview."
             ) : (
               "Generate an output to download it."
             )}
           </div>
         </div>
       </Card>
-      <div className="privacy-card">
-        <span>
-          <ShieldCheck size={20} strokeWidth={1.5} />
-        </span>
-        <div>
-          <strong>Made on your device. Kept on your device.</strong>
-          <p>
-            No uploads. No accounts. Just your images,
-            <br className="desktop-break" /> exactly how you need them.
-          </p>
-        </div>
-      </div>
       <Dialog
         open={full}
         onOpenChange={setFull}
@@ -1402,7 +1373,7 @@ function SavePreset({
   const [mode, setMode] = useState<"new" | "update">("new");
   useEffect(() => {
     if (open) {
-      setName(existing?.name ?? "My image workflow");
+      setName(existing?.name ?? "My preset");
       setDescription(existing?.description ?? "");
       setMode(existing ? "update" : "new");
     }
@@ -1411,8 +1382,8 @@ function SavePreset({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Save your workflow"
-      description="Keep every output setting together. Your images and generated files won’t be saved."
+      title="Save preset"
+      description="Save the output settings in this browser."
     >
       {existing && (
         <div className="segmented" role="group" aria-label="Preset save mode">
@@ -1449,7 +1420,7 @@ function SavePreset({
           onChange={(e) => setDescription(e.target.value)}
           maxLength={500}
           rows={3}
-          placeholder="A little context for your future self…"
+          placeholder="Preset description"
         />
       </Label>
       <div className="save-summary">
@@ -1577,34 +1548,10 @@ export default function Home() {
           >
             <HelpCircle size={19} />
           </IconButton>
-          <Avatar className="avatar" aria-label="Personal workspace">
-            <AvatarFallback>Y</AvatarFallback>
-          </Avatar>
         </div>
       </header>
       <main>
-        <div className="page-heading">
-          <div>
-            <div className="eyebrow">
-              <span />A SMALL TOOL FOR BIG IDEAS
-            </div>
-            <h1>
-              One image. <span>Every possibility.</span>
-            </h1>
-            <p>
-              Resize, convert, and make it yours. All in one little workspace.
-            </p>
-          </div>
-          <div className="heading-art" aria-hidden="true">
-            <span className="art-frame frame-one">
-              <FileImage size={26} strokeWidth={1.3} />
-            </span>
-            <span className="art-frame frame-two">
-              <ScanLine size={28} strokeWidth={1.3} />
-            </span>
-            <span className="art-spark">✦</span>
-          </div>
-        </div>
+        <h1>Resize and convert images</h1>
         <Card className="workspace-toolbar">
           <div className="workspace-title">
             <span className="workspace-icon">
@@ -1646,34 +1593,20 @@ export default function Home() {
           <OutputsPanel />
           <PreviewPanel />
         </div>
-        <footer>
-          <span>
-            <span className="footer-brand">
-              <Layers size={13} />
-              image studio
-            </span>
-            <span className="footer-divider">/</span>A little less busywork. A
-            lot more creating.
-          </span>
-          <span>
-            Built for your flow.
-            <Leaf size={13} />
-          </span>
-        </footer>
       </main>
       <SavePreset open={save} onOpenChange={setSave} />
       <PresetManager open={library} onOpenChange={setLibrary} />
       <Dialog
         open={help}
         onOpenChange={setHelp}
-        title="A few clicks. Every image you need."
-        description="Image Studio is your private, browser-based image workspace."
+        title="Help and information"
+        description="Images are processed in your browser."
       >
         <ol className="help-list">
           <li>
             <span>1</span>
             <div>
-              <strong>Start with one image</strong>
+              <strong>Select an image</strong>
               <p>
                 Drop a PNG, JPEG, WebP, or AVIF into the source panel, browse
                 files, or paste an image from your clipboard.
@@ -1683,7 +1616,7 @@ export default function Home() {
           <li>
             <span>2</span>
             <div>
-              <strong>Make it your own</strong>
+              <strong>Configure outputs</strong>
               <p>
                 Choose a preset or add outputs. Set the size, format, quality,
                 crop, background, and filename for each.
@@ -1693,10 +1626,10 @@ export default function Home() {
           <li>
             <span>3</span>
             <div>
-              <strong>Generate, download, repeat</strong>
+              <strong>Generate and download</strong>
               <p>
                 Generate enabled outputs and export them as a ZIP, or download
-                one at a time. Save a preset to reuse the workflow.
+                one at a time. Save a preset to reuse the output settings.
               </p>
             </div>
           </li>
@@ -1704,9 +1637,9 @@ export default function Home() {
         <div className="help-note">
           <ShieldCheck size={18} />
           <p>
-            Images stay in memory on your device. Presets and your working
-            settings are saved in this browser. AVIF export uses a local codec;
-            AVIF import depends on your browser. Quality scales vary by format.
+            This browser stores presets and draft settings. AVIF export uses a
+            local codec; AVIF import depends on your browser. Quality scales
+            vary by format.
           </p>
         </div>
       </Dialog>

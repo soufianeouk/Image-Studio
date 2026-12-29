@@ -146,7 +146,7 @@ export const useStudio = create<Studio>((set, get) => ({
       }
     } catch {
       get().notify(
-        "The saved draft was incompatible. A fresh workspace is ready.",
+        "The saved draft was incompatible. Default settings restored.",
         true,
       );
     }
@@ -402,7 +402,7 @@ export const useStudio = create<Studio>((set, get) => ({
       set({ busy: false });
       if (!quiet || failed)
         get().notify(
-          `${completed} output${completed === 1 ? "" : "s"} generated${failed ? `; ${failed} failed. Successful files are ready to download.` : ". Ready when you are."}`,
+          `${completed} output${completed === 1 ? "" : "s"} generated${failed ? `; ${failed} failed. Successful files are ready to download.` : "."}`,
           failed > 0,
         );
     }
