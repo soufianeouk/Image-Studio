@@ -5,7 +5,7 @@
   "scripts": {
     "postinstall": "node scripts/prepare-codecs.mjs",
     "prebuild": "node scripts/prepare-codecs.mjs",
-    "docker:build": "docker build -f dockerfile -t image-studio:$(date +%Y%m%d-%H%M%S) -t image-studio:latest .",
+    "docker:build": "docker build -f dockerfile -t image-studio:$(node -e \"console.log(new Date().toISOString().replace(/[-:T]/g,'').slice(0,14))\") -t image-studio:latest .",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
