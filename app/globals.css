@@ -167,7 +167,7 @@ p {
   border: 0;
 }
 .app-header {
-  height: 79px;
+  height: 60px;
   padding: 0 43px;
   background: var(--card);
   border-bottom: 1px solid var(--line);
@@ -282,7 +282,7 @@ p {
 main {
   max-width: 1600px;
   margin: 0 auto;
-  padding: 0 43px;
+  padding: 0 43px 96px;
 }
 .page-heading {
   position: relative;
@@ -1974,7 +1974,7 @@ footer > span:last-child {
 }
 @media (max-width: 1180px) {
   main {
-    padding: 0 28px;
+    padding-inline: 28px;
   }
   .app-header {
     padding: 0 28px;
@@ -2125,7 +2125,7 @@ footer > span:last-child {
 }
 @media (max-width: 650px) {
   .app-header {
-    height: 66px;
+    height: 52px;
     padding: 0 18px;
     gap: 0;
   }
@@ -2169,7 +2169,7 @@ footer > span:last-child {
     width: 16px;
   }
   main {
-    padding: 0 18px;
+    padding: 0 18px 72px;
   }
   .page-heading {
     padding: 29px 0 25px;
