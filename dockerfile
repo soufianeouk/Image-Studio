@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 FROM oven/bun:1.4.5-alpine AS base
 WORKDIR /app
 
